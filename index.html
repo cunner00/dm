@@ -23,10 +23,9 @@
 var API='https://script.google.com/macros/s/AKfycbytUOHYPRyS58inCmDyUcAHtATyQelKBn3du33X9nRVH2dDZveJrm6VQK8T_R32pkjYsQ/exec';
 var u=new URLSearchParams(location.search),k=u.get('k')||'',go=u.get('go')||'';
 try{if(k)localStorage.setItem('dm_key',k);else k=localStorage.getItem('dm_key')||''}catch(e){}
-if(u.get('k')){try{history.replaceState(null,'',location.pathname+(go?'?go='+go:''))}catch(e){}}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 var msg=function(t){var m=document.getElementById('lm');if(m)m.textContent=t};
-if(!k){msg('처음 한 번은 선생님 주소(?k=…)로 열어 주세요');return}
+if(!k){var m=document.getElementById('lm');m.innerHTML='선생님 코드를 한 번만 넣어 주세요<br><input id="kin" style="margin-top:12px;padding:10px 12px;border-radius:10px;border:1px solid #4a4036;background:#1e1a16;color:#e8d9bd;font-size:16px;width:200px;text-align:center"><br><button id="kbt" style="margin-top:10px;padding:9px 22px;border-radius:99px;border:0;background:#c9a96e;color:#14110f;font-size:15px">시작</button>';document.getElementById('kbt').onclick=function(){var v=document.getElementById('kin').value.trim();if(v){try{localStorage.setItem('dm_key',v)}catch(e){}location.reload()}};return}
 var call=function(fn,args){return fetch(API,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args})}).then(function(r){if(!r.ok)throw new Error('연결 오류 '+r.status);return r.json()}).then(function(j){if(!j.ok)throw new Error(j.e||'오류');return j.r})};
 var HEAD='<title>DM Math Studio</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="DM Math"><meta name="theme-color" content="#14110f">';
 function prep(h){

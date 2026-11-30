@@ -1,7 +1,6 @@
 {
  "name": "DM Math Studio",
  "short_name": "DM Math",
- "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "background_color": "#14110f",
