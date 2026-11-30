@@ -1,0 +1,16 @@
+{
+ "name": "DM Math Studio",
+ "short_name": "DM Math",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#14110f",
+ "theme_color": "#14110f",
+ "icons": [
+  {
+   "src": "icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}
