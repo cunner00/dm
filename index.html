@@ -10,13 +10,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="이동민 수학">
-<meta name="theme-color" content="#14110f">
-<style>html,body{margin:0;height:100%;background:#14110f;color:#cdbfa8;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+<meta name="theme-color" content="#16191e">
+<style>html,body{margin:0;height:100%;background:#16191e;color:#cdbfa8;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
 #ld{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;letter-spacing:.2em;font-size:12px}
-#ld b{font-size:30px;letter-spacing:.02em;color:#e8d9bd;font-weight:600}#lm{letter-spacing:0;font-size:13px;opacity:.7;margin-top:8px;text-align:center;padding:0 24px}</style>
+#ld svg{width:150px;height:auto;margin-bottom:6px}#ld b{font-size:30px;letter-spacing:.02em;color:#e8d9bd;font-weight:600}#lm{letter-spacing:0;font-size:13px;opacity:.7;margin-top:8px;text-align:center;padding:0 24px}</style>
 </head>
 <body>
-<div id="ld"><b>DM</b>MATH STUDIO<div id="lm">불러오는 중…</div></div>
+<div id="ld"><svg viewBox="10 23 220 78" fill="none" stroke="#c9ab7a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-label="이동민 수학"><circle cx="30" cy="58" r="17"/><circle cx="30" cy="58" r="3.4" fill="#c9ab7a" stroke="none"/><path d="M62,28 V92"/><path d="M112,32 H84 V54 H114"/><path d="M98,54 V64"/><path d="M76,66 H120"/><circle cx="98" cy="84" r="10"/><rect x="134" y="32" width="26" height="26" rx="1"/><path d="M174,26 V70"/><path d="M138,72 V92 H226"/><path d="M219,86 L227,92 L219,98"/><path d="M168,89 V95 M196,89 V95" stroke-width="3"/></svg><div id="lm">불러오는 중…</div></div>
 <script>
 /* DM Math Studio 앱 껍데기: 앱 화면은 폰에 저장해 두고 바로 띄우고, 새 버전은 뒤에서 받아 다음에 열 때 써요. 데이터는 앱이 구글시트에서 받아와요. */
 (function(){
@@ -25,9 +25,9 @@ var u=new URLSearchParams(location.search),k=u.get('k')||'',go=u.get('go')||'';
 try{if(k)localStorage.setItem('dm_key',k);else k=localStorage.getItem('dm_key')||''}catch(e){}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 var msg=function(t){var m=document.getElementById('lm');if(m)m.textContent=t};
-if(!k){var m=document.getElementById('lm');m.innerHTML='선생님 코드를 한 번만 넣어 주세요<br><input id="kin" style="margin-top:12px;padding:10px 12px;border-radius:10px;border:1px solid #4a4036;background:#1e1a16;color:#e8d9bd;font-size:16px;width:200px;text-align:center"><br><button id="kbt" style="margin-top:10px;padding:9px 22px;border-radius:99px;border:0;background:#c9a96e;color:#14110f;font-size:15px">시작</button>';document.getElementById('kbt').onclick=function(){var v=document.getElementById('kin').value.trim();if(v){try{localStorage.setItem('dm_key',v)}catch(e){}location.reload()}};return}
+if(!k){var m=document.getElementById('lm');m.innerHTML='선생님 코드를 한 번만 넣어 주세요<br><input id="kin" style="margin-top:12px;padding:10px 12px;border-radius:10px;border:1px solid #4a4036;background:#1e1a16;color:#e8d9bd;font-size:16px;width:200px;text-align:center"><br><button id="kbt" style="margin-top:10px;padding:9px 22px;border-radius:99px;border:0;background:#c9a96e;color:#16191e;font-size:15px">시작</button>';document.getElementById('kbt').onclick=function(){var v=document.getElementById('kin').value.trim();if(v){try{localStorage.setItem('dm_key',v)}catch(e){}location.reload()}};return}
 var call=function(fn,args){return fetch(API,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args})}).then(function(r){if(!r.ok)throw new Error('연결 오류 '+r.status);return r.json()}).then(function(j){if(!j.ok)throw new Error(j.e||'오류');return j.r})};
-var HEAD='<title>DM Math Studio</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="이동민 수학"><meta name="theme-color" content="#14110f">';
+var HEAD='<title>DM Math Studio</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="이동민 수학"><meta name="theme-color" content="#16191e">';
 function prep(h){
  var P="const P={c:'',k:"+JSON.stringify(k)+",g:"+JSON.stringify(go)+"};";
  var RUN="const API='"+API+"';const RUN=(fn,...a)=>fetch(API,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args:a})}).then(r=>{if(!r.ok)throw new Error('연결 오류 '+r.status);return r.json()}).then(j=>{if(!j.ok)throw new Error(j.e||'오류');return j.r});";
