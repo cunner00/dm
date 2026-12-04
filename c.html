@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이동민 수학 · 수업 노트</title>
+<meta name="description" content="이동민 수학 수업 노트와 숙제">
+<meta property="og:title" content="이동민 수학 · 수업 노트">
+<meta property="og:description" content="오늘 수업 숙제를 확인해 주세요">
+<meta property="og:image" content="https://cunner00.github.io/dm/icon-180.png">
+<meta name="theme-color" content="#16191e">
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>html,body{margin:0;height:100%;background:#16191e;color:#cdbfa8;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}
+#ld{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#ld svg{width:150px;height:auto}#lm{font-size:13px;opacity:.7;text-align:center;padding:0 24px}</style>
+</head>
+<body>
+<div id="ld"><svg viewBox="10 23 220 78" fill="none" stroke="#c9ab7a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-label="이동민 수학"><circle cx="30" cy="58" r="17"/><circle cx="30" cy="58" r="3.4" fill="#c9ab7a" stroke="none"/><path d="M62,28 V92"/><path d="M112,32 H84 V54 H114"/><path d="M98,54 V64"/><path d="M76,66 H120"/><circle cx="98" cy="84" r="10"/><rect x="134" y="32" width="26" height="26" rx="1"/><path d="M174,26 V70"/><path d="M138,72 V92 H226"/><path d="M219,86 L227,92 L219,98"/><path d="M168,89 V95 M196,89 V95" stroke-width="3"/></svg><div id="lm">불러오는 중…</div></div>
+<script>
+/* 이동민 수학 학생 카드 페이지: 화면 코드는 서버에서 받아 저장해 두고, 카드 데이터는 카드 코드로만 받아요 */
+(function(){
+var API='https://script.google.com/macros/s/AKfycbytUOHYPRyS58inCmDyUcAHtATyQelKBn3du33X9nRVH2dDZveJrm6VQK8T_R32pkjYsQ/exec';
+var n=new URLSearchParams(location.search).get('n')||'';
+var msg=function(t){var m=document.getElementById('lm');if(m)m.textContent=t};
+if(!n){msg('카드 주소가 올바르지 않아요');return}
+var call=function(fn,args){return fetch(API,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args})}).then(function(r){if(!r.ok)throw new Error('연결 오류 '+r.status);return r.json()}).then(function(j){if(!j.ok)throw new Error(j.e||'오류');return j.r})};
+var HEAD='<title>이동민 수학 · 수업 노트</title><link rel="icon" href="icon-180.png"><meta name="theme-color" content="#16191e">';
+function prep(h){
+ var P="const P={c:"+JSON.stringify(n)+",k:'',g:''};";
+ var RUN="const API='"+API+"';const RUN=(fn,...a)=>fetch(API,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args:a})}).then(r=>{if(!r.ok)throw new Error('연결 오류 '+r.status);return r.json()}).then(j=>{if(!j.ok)throw new Error(j.e||'오류');return j.r});";
+ return h.replace(/const P=<\?!?=\s*P\s*\?>;/,function(){return P})
+  .replace(/const RUN=\(fn,\.\.\.a\)=>[^\n]*/,function(){return RUN})
+  .replace(/<title>[^<]*<\/title>/,function(){return HEAD});
+}
+var booted=false;
+function boot(h){booted=true;var go=function(){document.open();document.write(prep(h));document.close()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
+var cached=null;try{cached=localStorage.getItem('dm_card_app')}catch(e){}
+if(cached)boot(cached);
+call('cardHtml',[]).then(function(h){
+ if(h===cached)return;
+ try{localStorage.setItem('dm_card_app',h)}catch(e){}
+ if(!booted)boot(h);
+}).catch(function(e){if(!booted)msg('불러오지 못했어요 · '+(e&&e.message||''))});
+})();
+</script>
+</body>
+</html>
