@@ -1,6 +1,6 @@
 {
  "name": "DM Math Studio",
- "short_name": "DM Math",
+ "short_name": "이동민 수학",
  "scope": "./",
  "display": "standalone",
  "background_color": "#14110f",
